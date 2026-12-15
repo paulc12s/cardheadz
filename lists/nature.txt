@@ -1,0 +1,179 @@
+# Earth and Nature
+
+## Easy
+Volcano
+Earthquake
+Mountain
+River
+Ocean
+Desert
+Rainbow
+Waterfall
+Island
+Forest
+Beach
+Cave
+Lightning
+Thunder
+Tornado
+Hurricane
+Snowflake
+Glacier
+Iceberg
+Jungle
+Lake
+Valley
+Canyon
+Cliff
+Sand dune
+Tide
+Wave
+Fog
+Hail
+Avalanche
+Lava
+Fossil
+Diamond
+Gold
+Coral reef
+Swamp
+Pond
+Hill
+Sunset
+Sunrise
+Moon
+North Pole
+South Pole
+Equator
+Flood
+Drought
+Wildfire
+Tree
+Flower
+Leaf
+Mud
+Rain
+Wind
+Cloud
+Rock
+Seashell
+
+## Medium
+Tsunami
+Geyser
+Hot spring
+Tectonic plate
+Magma
+Crater
+Peninsula
+Archipelago
+Lagoon
+Delta
+Fjord
+Atoll
+Plateau
+Mesa
+Prairie
+Tundra
+Savanna
+Rainforest
+Wetland
+Estuary
+Quicksand
+Sinkhole
+Stalactite
+Stalagmite
+Northern lights
+Eclipse
+Solstice
+Equinox
+Monsoon
+Blizzard
+Permafrost
+Erosion
+Sediment
+Granite
+Limestone
+Marble
+Obsidian
+Quartz
+Amethyst
+Geode
+Petrified wood
+Tide pool
+Kelp forest
+Riptide
+Whirlpool
+Continental drift
+Ring of Fire
+Ozone layer
+Atmosphere
+Water cycle
+Food chain
+Photosynthesis
+Groundwater
+Topsoil
+Mangrove
+Oasis
+Landslide
+Aftershock
+
+## Hard
+Caldera
+Moraine
+Esker
+Drumlin
+Cirque
+Arête
+Tarn
+Oxbow lake
+Isthmus
+Tombolo
+Karst
+Cenote
+Fumarole
+Pahoehoe
+Pyroclastic flow
+Lahar
+Batholith
+Laccolith
+Subduction
+Pangaea
+Gondwana
+Mohorovičić discontinuity
+Mariana Trench
+Hydrothermal vent
+Bioluminescence
+Thermocline
+Coriolis effect
+Jet stream
+Doldrums
+Haboob
+Derecho
+Virga
+Petrichor
+Cumulonimbus
+Mammatus cloud
+Sastrugi
+Crevasse
+Serac
+Wadi
+Playa
+Hoodoo
+Yardang
+Inselberg
+Butte
+Loess
+Gneiss
+Schist
+Feldspar
+Gypsum
+Stromatolite
+Trilobite
+Ammonite
+Holocene
+Taiga
+Watershed
+Aquifer
+Mycelium
+Liquefaction

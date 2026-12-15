@@ -1,6 +1,6 @@
 // Offline support. Goes to the network first so edits show up at once, and falls
 // back to the saved copy when the network is missing or slow.
-const CACHE = 'cardheadz-3';
+const CACHE = 'cardheadz-4';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/game.js', 'js/fit.js', 'js/tilt.js', 'js/words.js', 'js/sound.js',
   'fonts/anybody-latin.woff2', 'fonts/anybody-latin-ext.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'lists/index.json'];
 

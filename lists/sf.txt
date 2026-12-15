@@ -1,0 +1,172 @@
+# San Francisco Landmarks
+
+## Easy
+Golden Gate Bridge
+Alcatraz
+Fisherman's Wharf
+Lombard Street
+Chinatown
+Cable cars
+Coit Tower
+Transamerica Pyramid
+Painted Ladies
+Golden Gate Park
+Pier 39
+Ghirardelli Square
+Bay Bridge
+Oracle Park
+Chase Center
+Union Square
+Ferry Building
+Haight-Ashbury
+The Castro
+Mission District
+North Beach
+Twin Peaks
+Ocean Beach
+The Presidio
+Palace of Fine Arts
+Salesforce Tower
+City Hall
+Japantown
+Nob Hill
+Russian Hill
+Pacific Heights
+The Embarcadero
+Market Street
+Alamo Square
+Dolores Park
+Baker Beach
+Lands End
+Exploratorium
+California Academy of Sciences
+de Young Museum
+SFMOMA
+San Francisco Zoo
+Treasure Island
+Crissy Field
+Marina District
+Japanese Tea Garden
+Grace Cathedral
+Financial District
+The Tenderloin
+Telegraph Hill
+San Francisco Bay
+Sutro Tower
+Boudin Bakery
+
+## Medium
+Sutro Baths
+Cliff House
+Fort Point
+Fort Mason
+Legion of Honor
+Conservatory of Flowers
+Mission Dolores
+City Lights Bookstore
+Tartine Bakery
+Castro Theatre
+The Fillmore
+War Memorial Opera House
+Davies Symphony Hall
+Orpheum Theatre
+Fairmont Hotel
+Palace Hotel
+Moscone Center
+Yerba Buena Gardens
+Bernal Heights
+Potrero Hill
+Noe Valley
+Hayes Valley
+Sunset District
+Richmond District
+Dogpatch
+Mission Bay
+Cable Car Museum
+Walt Disney Family Museum
+Asian Art Museum
+Musée Mécanique
+Vesuvio Cafe
+Buena Vista Cafe
+Tadich Grill
+Swan Oyster Depot
+Washington Square
+Saints Peter and Paul Church
+Portsmouth Square
+Tonga Room
+Top of the Mark
+Hyde Street Pier
+Aquarium of the Bay
+Kezar Stadium
+Candlestick Park
+Mount Davidson
+Valencia Street
+Clarion Alley
+Marina Green
+Lake Merced
+Stern Grove
+Angel Island
+Great American Music Hall
+Golden Gate Fortune Cookie Factory
+Embarcadero Center
+Salesforce Park
+Dragon's Gate
+
+## Hard
+16th Avenue Tiled Steps
+Wave Organ
+Seward Street Slides
+Filbert Steps
+Macondray Lane
+Vermont Street
+Lotta's Fountain
+Golden Fire Hydrant
+Wood Line
+Lovers' Lane
+San Francisco Columbarium
+Presidio Pet Cemetery
+Murphy Windmill
+Dutch Windmill
+Strawberry Hill
+Huntington Falls
+Bison Paddock
+Shakespeare Garden
+National AIDS Memorial Grove
+Portals of the Past
+Spreckels Mansion
+Haas-Lilienthal House
+McElroy Octagon House
+Flood Building
+Hallidie Building
+Sentinel Building
+Russ Building
+Hobart Building
+Mechanics' Institute
+Old Mint
+Audium
+St. Mary's Cathedral
+Peace Pagoda
+Tin How Temple
+Jackson Square
+Maiden Lane
+Rincon Center
+Cupid's Span
+South Park
+China Beach
+Mile Rocks Lighthouse
+Camera Obscura
+Fort Funston
+Tank Hill
+Corona Heights
+Randall Museum
+Grandview Park
+Billy Goat Hill
+Mount Sutro
+Glen Canyon
+McLaren Park
+Heron's Head Park
+Harvey Milk Plaza
+Twin Peaks Tavern
+Roxie Theater
+Balmy Alley
+Bayview Opera House
