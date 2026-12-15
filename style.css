@@ -9,10 +9,12 @@
 }
 
 :root {
-  --ink: #17132b;
-  --paper: #fff;
-  --yes: #1fd46c;
-  --quiet: #625e75;
+  --ink: #3f2629;
+  --paper: #fbf3df;
+  --yes: #54ba8a;
+  --quiet: #74574f;
+  --ground: var(--paper); /* behind the current screen */
+  --fg: var(--ink);       /* text on it */
   --edge: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
   color-scheme: light;
 }
@@ -21,16 +23,24 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font: 500 1.125rem/1.45 Anybody, system-ui, sans-serif;
-  color: var(--ink); background: var(--ground, var(--paper));
+  color: var(--fg); background: var(--ground);
   -webkit-tap-highlight-color: transparent;
 }
 body.playing { overflow: hidden; overscroll-behavior: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 3px solid; outline-offset: 3px; }
 
-#app { max-width: 44rem; margin: 0 auto; padding: max(1.25rem, env(safe-area-inset-top)) 0 max(2rem, env(safe-area-inset-bottom)); }
-.pad { padding-inline: var(--edge); }
+#app { padding: max(1.25rem, env(safe-area-inset-top)) 0 max(2rem, env(safe-area-inset-bottom)); }
+.pad { padding-inline: max(var(--edge), (100% - 44rem) / 2); }
+/* A phone held sideways: use the whole width, controls beside the text. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #app { padding-top: max(.5rem, env(safe-area-inset-top)); }
+  .pad { padding-inline: var(--edge); }
+  .title, .total { margin-block: .5rem 1rem !important; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .how { margin-bottom: 1rem; }
+}
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; }
 .mark { font-size: 1.375rem; font-weight: 900; font-stretch: 130%; }
 .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; min-height: 2.75rem; }
@@ -53,24 +63,24 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .scores b { font-size: 1.75rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .scores .turn { font-weight: 600; font-size: 1rem; white-space: nowrap; }
 
-.band { display: block; width: 100%; background: var(--c); height: 5.5rem; overflow: hidden; padding-inline: var(--edge); transition: height .18s ease-out; }
+.band { display: block; width: 100%; background: var(--c); height: var(--band, 5.5rem); overflow: hidden; padding-inline: var(--edge); transition: height .18s ease-out; }
 .band:focus-visible { outline-offset: -6px; }
-.band:active { height: 6.5rem; }
-@media (hover: hover) { .band:hover { height: 6.5rem; } }
+.band:active { height: calc(var(--band) * 1.18); }
+@media (hover: hover) { .band:hover { height: calc(var(--band) * 1.18); } }
 
 /* One list */
 .title { margin-block: 1.5rem; }
 .how { font-size: 1.375rem; line-height: 1.5; max-width: 30ch; margin-bottom: 1.75rem; text-wrap: pretty; }
 .how b { font-weight: 900; }
-.big { display: block; width: 100%; background: var(--ink); color: var(--paper); font-weight: 900; font-size: 1.75rem; font-stretch: 125%; text-align: center; padding: 1.1rem 1rem; margin-bottom: 1rem; }
+.big { display: block; width: 100%; background: var(--fg); color: var(--ground); outline-color: var(--fg) !important; font-weight: 900; font-size: 1.75rem; font-stretch: 125%; text-align: center; padding: 1.1rem 1rem; margin-bottom: 1rem; }
 .big:active { transform: scale(.985); }
 .words { columns: 2; column-gap: 1.25rem; padding: 0; list-style: none; margin-top: 1rem; font-weight: 600; overflow-wrap: anywhere; }
 .words li { break-inside: avoid; padding-block: .2rem; }
 summary { cursor: pointer; }
 .levels { display: flex; border: 3px solid; margin-bottom: 1rem; }
 .levels button { flex: 1 1 auto; min-height: 3rem; text-align: center; font-weight: 800; }
-.levels button + button { border-left: 3px solid var(--ink); }
-.levels [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.levels button + button { border-left: 3px solid var(--fg); }
+.levels [aria-pressed=true] { background: var(--fg); color: var(--ground); }
 .levels :focus-visible { outline-offset: 5px; }
 
 /* Add or edit a list */
@@ -96,15 +106,15 @@ h1 { font-weight: 900; font-size: 2rem; line-height: 1.1; font-stretch: 115%; ma
 /* The round */
 #stage {
   position: fixed; top: 0; left: 0; z-index: 10; overflow: hidden; transform-origin: 0 0;
-  background: var(--c); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none;
-  --side: max(1.25rem, env(safe-area-inset-top), env(safe-area-inset-bottom), env(safe-area-inset-left), env(safe-area-inset-right));
+  background: var(--c); color: var(--on, var(--ink)); touch-action: none; user-select: none; -webkit-user-select: none;
+  --side: max(.75rem, env(safe-area-inset-top), env(safe-area-inset-bottom), env(safe-area-inset-left), env(safe-area-inset-right));
 }
-#stage.correct { background: var(--yes); }
+#stage.correct { background: var(--yes); color: var(--ink); }
 #stage.pass, #stage.time { background: var(--ink); color: var(--paper); }
-.top { position: absolute; inset: 0 var(--side) auto; height: 3.25rem; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+.top { position: absolute; inset: 0 var(--side) auto; height: 2.75rem; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
 .top button { min-height: 2.75rem; min-width: 4rem; }
 .clock { font-size: 1.75rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-.face { position: absolute; inset: 3.5rem var(--side) 2rem; display: grid; place-content: center; }
+.face { position: absolute; inset: 2.75rem var(--side) 1.5rem; display: grid; place-content: center; }
 .drain { position: absolute; inset: auto 0 0; height: .75rem; background: currentColor; transform-origin: 0 0; }
 .tap { position: absolute; inset: auto 0 .75rem; height: 5rem; display: grid; grid-template-columns: 1fr 1fr; }
 .tap button { text-align: center; font-weight: 900; font-size: 1.5rem; background: var(--ink); color: var(--paper); }
@@ -112,7 +122,7 @@ h1 { font-weight: 900; font-size: 2rem; line-height: 1.1; font-stretch: 115%; ma
 .tapping .face { bottom: 7rem; }
 .under { position: absolute; inset: auto var(--side) 1.5rem; text-align: center; font-weight: 600; }
 .wait .face { bottom: 5rem; }
-.paused { position: absolute; inset: 0; background: var(--paper); color: var(--ink); display: grid; place-content: center; justify-items: center; gap: 1rem; z-index: 2; padding: 1.5rem; }
+.paused { --fg: var(--ink); --ground: var(--paper); position: absolute; inset: 0; background: var(--paper); color: var(--ink); display: grid; place-content: center; justify-items: center; gap: 1rem; z-index: 2; padding: 1.5rem; }
 .paused .big { margin: 0; min-width: 15rem; }
 
 #toast { position: fixed; inset: max(1rem, env(safe-area-inset-top)) var(--edge) auto; z-index: 20; pointer-events: none; background: var(--ink); color: var(--paper); font-weight: 600; padding: .9rem 1.1rem; max-width: 34rem; margin-inline: auto; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }

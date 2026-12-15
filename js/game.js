@@ -19,7 +19,7 @@ export async function askForMotion() {
 
 // queue: words left over from earlier rounds, changed in place.
 // Resolves to [{word, result: 'correct' | 'pass' | 'time'}], or null if called off.
-export function playRound({ deck, queue, seconds, tilt, color, signal, onNoSensor }) {
+export function playRound({ deck, queue, seconds, tilt, color, on: textColor, signal, onNoSensor }) {
   return new Promise(resolve => {
     const detector = new TiltDetector();
     const results = [];
@@ -36,6 +36,7 @@ export function playRound({ deck, queue, seconds, tilt, color, signal, onNoSenso
     tap.append(button('Pass', () => answer('pass')), button('Got it', () => answer('correct')));
     stage.replaceChildren(top, face, drain, under, tap);
     stage.style.setProperty('--c', color);
+    stage.style.setProperty('--on', textColor);
     stage.hidden = false;
     document.body.classList.add('playing');
 
@@ -187,6 +188,8 @@ export function playRound({ deck, queue, seconds, tilt, color, signal, onNoSenso
         flashTimer = setTimeout(nextWord, 450);
       } else if (e.key === 'Escape') pauseBtn.click();
     });
+    // Esc or a swipe out of full screen pauses, so the round is not lost.
+    on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) pause(); });
     on(document, 'visibilitychange', () => { if (document.hidden) pause(); });
     on(signal, 'abort', () => finish(null));
 

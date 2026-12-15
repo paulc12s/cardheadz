@@ -11,7 +11,7 @@ On a computer, ↓ is correct, ↑ is pass, Esc pauses.
 
 Phones only share tilt readings with pages served over **https**. Opening `http://192.168.x.x:8080` on a phone works, but rounds fall back to tapping. To tilt, put this folder on any static https host (GitHub Pages, Netlify, Cloudflare Pages). All paths are relative, so a subfolder is fine.
 
-Add it to the home screen for true full screen on iPhone. After the first visit it works offline.
+Rounds go full screen by themselves where the browser allows it. On iPhone, add the page to the home screen to get that. After the first visit it works offline.
 
 ## Word lists
 

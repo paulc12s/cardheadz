@@ -4,7 +4,16 @@ import { playRound, askForMotion } from './game.js';
 import { sound, unlock } from './sound.js';
 
 const app = document.getElementById('app');
-const COLORS = ['#ff8a1f', '#ffd21f', '#ff94c9', '#62c6ff', '#bda6ff', '#ff6f61'];
+// Sampled from the card artwork. Its green is left out: it means "correct" during a round.
+const INK = '#3f2629', CREAM = '#fbf3df';
+const COLORS = [
+  { color: '#ffb41e', on: INK },   // yellow
+  { color: '#8fc6dc', on: INK },   // light blue
+  { color: '#f7566f', on: INK },   // red
+  { color: '#b5d99c', on: INK },   // light green
+  { color: '#5f6595', on: CREAM }, // indigo
+  { color: '#eacc96', on: INK },   // tan
+];
 const KEY = 'cardheadz';
 
 // ---------- saved state ----------
@@ -16,7 +25,7 @@ const save = () => {
   catch { toast('This browser is not letting cardheadz save. Scores and lists will be lost when you close it.'); }
 };
 let builtIn = [];
-const decks = () => [...state.lists, ...builtIn].map((d, i) => ({ ...d, color: COLORS[i % COLORS.length] }));
+const decks = () => [...state.lists, ...builtIn].map((d, i) => ({ ...d, ...COLORS[i % COLORS.length] }));
 
 // ---------- helpers ----------
 function h(tag, props = {}, ...kids) {
@@ -43,17 +52,24 @@ function toast(message) {
 
 // ---------- screens ----------
 let fitters = [];
-let shownWidth = 0;
+let shownSize = '';
+// Headline heights follow the screen, so a sideways phone still has room for the controls.
+const bandCap = () => Math.max(44, Math.min(88, innerWidth * 0.055));
+const titleCap = () => Math.max(56, Math.min(130, innerHeight * 0.17));
 function fitted(tag, text, capHeight, props) {
   const el = h(tag, props);
   fitters.push(() => {
     const cs = getComputedStyle(el);
-    fit(el, text, el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), capHeight, 1);
+    fit(el, text, el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), capHeight(), 1);
   });
   return el;
 }
-const refit = () => { shownWidth = innerWidth; fitters.forEach(f => f()); };
-addEventListener('resize', () => { if (innerWidth !== shownWidth) refit(); });
+const refit = () => {
+  shownSize = innerWidth + 'x' + innerHeight;
+  document.documentElement.style.setProperty('--band', bandCap() * 2 + 'px');
+  fitters.forEach(f => f());
+};
+addEventListener('resize', () => { if (innerWidth + 'x' + innerHeight !== shownSize) refit(); });
 
 function draw(render) {
   fitters = [];
@@ -62,10 +78,11 @@ function draw(render) {
 }
 
 // Every screen but home sits one history entry deep, so the back gesture goes home.
-function show(render, color, isHome = false) {
+function show(render, { color = CREAM, on = INK } = {}, isHome = false) {
   const swap = () => {
-    document.body.style.setProperty('--ground', color ?? '');
-    document.querySelector('meta[name=theme-color]').content = color ?? '#ffffff';
+    document.body.style.setProperty('--ground', color);
+    document.body.style.setProperty('--fg', on);
+    document.querySelector('meta[name=theme-color]').content = color;
     draw(render);
     scrollTo(0, 0);
   };
@@ -79,7 +96,7 @@ function show(render, color, isHome = false) {
 let round = null;
 addEventListener('popstate', () => { round?.abort(); home(); });
 const goHome = () => history.state?.deep ? history.back() : home();
-const back = () => btn('link', 'All lists', goHome);
+const back = () => btn('link', 'Home', goHome);
 
 function home() {
   show(() => [
@@ -87,11 +104,12 @@ function home() {
     settings(),
     state.teams.length ? scoreboard() : null,
     h('nav', { 'aria-label': 'Word lists' }, decks().map(d => {
-      const b = fitted('button', d.name, 44, { type: 'button', className: 'band', onclick: () => deckScreen(d) });
+      const b = fitted('button', d.name, bandCap, { type: 'button', className: 'band', onclick: () => deckScreen(d) });
       b.style.setProperty('--c', d.color);
+      b.style.color = d.on;
       return b;
     })),
-  ], null, true);
+  ], undefined, true);
 }
 
 function choice(label, value, options, onpick) {
@@ -149,11 +167,12 @@ function deckScreen(list) {
     return [
     h('header', { className: 'bar pad' }, back(), h('span', {}, plural(deck.words.length, 'word'))),
     h('div', { className: 'pad' },
-      fitted('h1', deck.name, 120, { className: 'title' }),
-      h('p', { className: 'how' }, state.tilt
+      fitted('h1', deck.name, titleCap, { className: 'title' }),
+      h('div', { className: 'split' }, h('div', {}, h('p', { className: 'how' }, state.tilt
         ? ['Hold the phone sideways on your forehead, screen facing your friends. Tip it ', h('b', {}, 'down'), ' when you get the word, ', h('b', {}, 'up'), ' to pass.']
         : ['Hold the phone on your forehead, screen facing your friends. One of them taps ', h('b', {}, 'Got it'), ' or ', h('b', {}, 'Pass'), ' for you.']),
-      levelPicker(list, deck.level, repick),
+      needsInstall() ? h('p', { className: 'hint', style: 'color: inherit' }, 'For full screen on iPhone, tap Share in Safari, then Add to Home Screen.') : null),
+      h('div', {}, levelPicker(list, deck.level, repick),
       btn('big', team ? `Start: ${team.name}` : 'Start', () => start(deck)),
       state.best[deck.key] ? h('p', { className: 'how' }, `Best round so far: ${state.best[deck.key]}.`) : null,
       h('div', { className: 'links' },
@@ -167,13 +186,17 @@ function deckScreen(list) {
           goHome();
         }) : null),
       h('details', {}, h('summary', { className: 'link' }, 'See the words'),
-        h('ul', { className: 'words' }, deck.words.map(w => h('li', {}, w))))),
+        h('ul', { className: 'words' }, deck.words.map(w => h('li', {}, w))))))),
     ];
   };
-  show(render, list.color);
+  show(render, list);
 }
 
 // ---------- playing ----------
+// iPhone browsers give web pages no full-screen control; only an installed app gets the whole screen.
+const needsInstall = () => /iPhone/.test(navigator.userAgent) && !document.documentElement.requestFullscreen
+  && !navigator.standalone && !matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+
 async function start(deck) {
   if (round) return;
   round = new AbortController();
@@ -181,9 +204,8 @@ async function start(deck) {
   unlock();
   // Both of these must be requested inside the tap, before anything is awaited.
   const motion = state.tilt ? askForMotion() : Promise.resolve(false);
-  if (matchMedia('(pointer: coarse)').matches) {
-    document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
-  }
+  document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })
+    .then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
   const tilt = await motion;
   const noSensor = () => toast(window.isSecureContext
     ? 'No motion sensor available, so this round is played by tapping.'
@@ -193,7 +215,7 @@ async function start(deck) {
   const valid = new Set(deck.words);
   const queue = (state.queues[deck.key] ?? []).filter(w => valid.has(w));
   const results = signal.aborted ? null
-    : await playRound({ deck, queue, seconds: state.seconds, tilt, color: deck.color, signal, onNoSensor: noSensor });
+    : await playRound({ deck, queue, seconds: state.seconds, tilt, color: deck.color, on: deck.on, signal, onNoSensor: noSensor });
   round = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   state.queues[deck.key] = queue;
@@ -221,7 +243,7 @@ function finishRound(deck, results) {
     return [
       h('header', { className: 'bar pad' }, back(), btn('link', deck.level === 'all' ? deck.name : `${deck.name}, ${deck.level}`, () => deckScreen(decks().find(d => d.id === deck.id)))),
       h('div', { className: 'pad' },
-        fitted('h1', `${score} right`, 130, { className: 'total' }),
+        fitted('h1', `${score} right`, titleCap, { className: 'total' }),
         h('p', { className: 'verdict' }, verdict),
         btn('big', next ? `Next: ${next.name}` : 'Play again', () => start(deck)),
         results.length ? h('p', {}, 'Wrong call? Tap a word to change it.') : null,
@@ -239,7 +261,7 @@ function finishRound(deck, results) {
           }, h('span', { className: 'w' }, r.word), h('span', { className: 's' }, says[r.result])))))),
     ];
   };
-  show(render, deck.color);
+  show(render, deck);
 }
 
 // ---------- adding, editing and sharing lists ----------
