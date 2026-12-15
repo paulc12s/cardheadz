@@ -1,0 +1,168 @@
+# Famous People
+
+## Easy
+Albert Einstein
+Taylor Swift
+Beyoncé
+William Shakespeare
+Cleopatra
+Elvis Presley
+Marilyn Monroe
+Queen Elizabeth II
+Michael Jackson
+Barack Obama
+Oprah Winfrey
+Walt Disney
+Lady Gaga
+Muhammad Ali
+Steve Jobs
+Abraham Lincoln
+Dwayne Johnson
+Kim Kardashian
+Rihanna
+Tom Cruise
+Princess Diana
+Lionel Messi
+Michael Jordan
+George Washington
+Justin Bieber
+Elon Musk
+Ariana Grande
+Martin Luther King Jr.
+LeBron James
+Tom Hanks
+Will Smith
+Ellen DeGeneres
+Harry Styles
+Bill Gates
+Billie Eilish
+Mark Zuckerberg
+Brad Pitt
+Leonardo DiCaprio
+Selena Gomez
+Jennifer Lopez
+Donald Trump
+Ed Sheeran
+Adele
+Drake
+Prince Harry
+Christopher Columbus
+Tiger Woods
+Tom Brady
+Serena Williams
+Julia Roberts
+Zendaya
+Miley Cyrus
+
+## Medium
+Nelson Mandela
+Leonardo da Vinci
+David Beckham
+Madonna
+Napoleon
+Charlie Chaplin
+Frida Kahlo
+Julius Caesar
+Dolly Parton
+Vincent van Gogh
+Mozart
+Gandhi
+Marie Curie
+Usain Bolt
+Harry Houdini
+Freddie Mercury
+Arnold Schwarzenegger
+David Attenborough
+Meryl Streep
+Neil Armstrong
+Snoop Dogg
+Stephen Hawking
+Winston Churchill
+J.K. Rowling
+Alfred Hitchcock
+Elton John
+Joan of Arc
+Bruce Lee
+Audrey Hepburn
+Gordon Ramsay
+Andy Warhol
+Isaac Newton
+Cher
+Pablo Picasso
+Bob Marley
+Agatha Christie
+Amelia Earhart
+Florence Nightingale
+Charles Darwin
+Keanu Reeves
+Simone Biles
+Jane Austen
+Genghis Khan
+Beethoven
+Anne Frank
+Robin Williams
+Rosa Parks
+Babe Ruth
+Stephen King
+Martha Stewart
+Thomas Edison
+Galileo
+Betty White
+Edgar Allan Poe
+
+## Hard
+Nikola Tesla
+Ada Lovelace
+Alan Turing
+Rasputin
+Salvador Dalí
+Sigmund Freud
+Hedy Lamarr
+Buster Keaton
+Josephine Baker
+Marcel Marceau
+Niels Bohr
+Grace Hopper
+Hypatia
+Boudica
+Hannibal
+Saladin
+Catherine the Great
+Machiavelli
+Nostradamus
+Copernicus
+Caravaggio
+Hieronymus Bosch
+Yayoi Kusama
+Marina Abramović
+Frank Lloyd Wright
+Buckminster Fuller
+Le Corbusier
+Sylvia Plath
+Gertrude Stein
+Virginia Woolf
+Franz Kafka
+Gabriel García Márquez
+Dostoevsky
+Simone de Beauvoir
+Friedrich Nietzsche
+Immanuel Kant
+Nina Simone
+Django Reinhardt
+Thelonious Monk
+Igor Stravinsky
+Erik Satie
+Akira Kurosawa
+Werner Herzog
+Agnès Varda
+Ernest Shackleton
+Roald Amundsen
+Edmund Hillary
+Sacagawea
+Emmeline Pankhurst
+Typhoid Mary
+Lizzie Borden
+Mata Hari
+Evel Knievel
+Rosalind Franklin
+Tycho Brahe

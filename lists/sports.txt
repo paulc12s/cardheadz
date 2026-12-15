@@ -1,0 +1,168 @@
+# Sports
+
+## Easy
+Football
+Tennis
+Basketball
+Surfing
+Boxing
+Skateboarding
+Golf
+Soccer
+Baseball
+Bowling
+Gymnastics
+Karate
+Volleyball
+Ice hockey
+Cheerleading
+Swimming
+Running
+Skiing
+Wrestling
+Cycling
+Snowboarding
+Ice skating
+Softball
+Frisbee
+Dodgeball
+Kickball
+Horse racing
+Fishing
+Marathon
+Rock climbing
+Table tennis
+Home run
+Slam dunk
+Touchdown
+Goalkeeper
+Referee
+Super Bowl
+The Olympics
+World Cup
+Trophy
+Gold medal
+Strikeout
+Halftime show
+Mascot
+Cheerleader
+Tug of war
+Jump rope
+Trampoline
+Weightlifting
+Hole in one
+Free throw
+
+## Medium
+Sumo wrestling
+Curling
+Pole vault
+Darts
+Cricket
+Synchronized swimming
+Fencing
+Formula 1
+Rugby
+Javelin
+Archery
+Ski jumping
+Rowing
+Badminton
+Bobsled
+Scuba diving
+High jump
+Figure skating
+Water polo
+Squash
+Triathlon
+Bungee jumping
+Hurdles
+Judo
+Sailing
+Lacrosse
+Parkour
+Relay race
+CrossFit
+Discus
+Penalty kick
+Yellow card
+Photo finish
+Wimbledon
+Own goal
+The wave
+Overtime
+Pickleball
+Roller derby
+Kayaking
+Long jump
+Shot put
+Polo
+Billiards
+The Stanley Cup
+Tour de France
+The Kentucky Derby
+Hail Mary pass
+Instant replay
+Power play
+Paintball
+Mixed martial arts
+Arm wrestling
+Slalom
+
+## Hard
+Curling broom
+Biathlon
+Modern pentathlon
+Skeleton
+Luge
+Sepak takraw
+Kabaddi
+Hurling
+Jai alai
+Pétanque
+Bocce
+Croquet
+Korfball
+Handball
+Underwater hockey
+Cheese rolling
+Wife carrying
+Caber toss
+Chess boxing
+Extreme ironing
+Bog snorkeling
+Buzkashi
+Capoeira
+Krav Maga
+Aikido
+Kendo
+Greco-Roman wrestling
+Steeplechase
+Dressage
+Keirin
+Madison
+Peloton
+Maillot jaune
+The Ashes
+Googly
+Silly mid-off
+Scrum half
+Fosbury flop
+Triple Lutz
+Salchow
+Pommel horse
+Iron cross
+Zamboni
+Icing
+Infield fly rule
+Immaculate inning
+Triple double
+Onside kick
+Flea flicker
+Albatross
+Stymie
+Repechage
+Spinnaker
+Orienteering
+Ultimate frisbee
+Canyoneering

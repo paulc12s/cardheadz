@@ -1,0 +1,169 @@
+# Places
+
+## Easy
+Paris
+The Eiffel Tower
+New York
+The Great Wall of China
+Egypt
+The Moon
+Las Vegas
+The Grand Canyon
+Hollywood
+Australia
+Disneyland
+Airport
+Hospital
+Library
+Hawaii
+The White House
+Museum
+Gas station
+Swimming pool
+Prison
+Beach
+Space station
+Hair salon
+Movie theater
+Circus
+Farm
+The Statue of Liberty
+Mexico
+Zoo
+Haunted house
+Bowling alley
+The North Pole
+Theme park
+Desert island
+Laundromat
+Volcano
+Mars
+School
+Church
+Supermarket
+London
+Italy
+China
+Playground
+Florida
+Texas
+Restaurant
+Castle
+Jungle
+The dentist
+Bakery
+Fire station
+Pyramids
+
+## Medium
+Venice
+Antarctica
+Stonehenge
+Tokyo
+Mount Everest
+The Amazon rainforest
+Iceland
+Big Ben
+The Leaning Tower of Pisa
+Niagara Falls
+The Sahara Desert
+The Taj Mahal
+Brazil
+Car wash
+Loch Ness
+Amsterdam
+Casino
+The Colosseum
+Dentist's waiting room
+The Bermuda Triangle
+Nightclub
+Scotland
+Golden Gate Bridge
+Buckingham Palace
+Lighthouse
+Ski resort
+India
+Submarine
+Machu Picchu
+Berlin
+Courtroom
+Ikea
+Times Square
+Mount Rushmore
+Alcatraz
+Yellowstone
+The Dead Sea
+Dubai
+Sydney Opera House
+Easter Island
+The Louvre
+Vatican City
+Central Park
+Area 51
+Pompeii
+Transylvania
+Jamaica
+Athens
+Madagascar
+Aquarium
+Pawn shop
+The DMV
+Route 66
+Monaco
+
+## Hard
+Petra
+Angkor Wat
+Timbuktu
+Bhutan
+Liechtenstein
+Vanuatu
+Kyrgyzstan
+Burkina Faso
+Ouagadougou
+Ulaanbaatar
+Svalbard
+Tristan da Cunha
+Pitcairn Island
+The Faroe Islands
+Chernobyl
+Göbekli Tepe
+Chichen Itza
+The Nazca Lines
+The Atacama Desert
+The Mariana Trench
+Krakatoa
+Lake Titicaca
+Lake Baikal
+The Serengeti
+Ngorongoro Crater
+Uluru
+The Giant's Causeway
+Mont-Saint-Michel
+Neuschwanstein Castle
+Cappadocia
+Samarkand
+Persepolis
+Hagia Sophia
+The Alhambra
+The Hermitage
+The Uffizi
+The Parthenon
+Djibouti
+Suriname
+Andorra
+San Marino
+Lesotho
+Tierra del Fuego
+The Skeleton Coast
+The Darién Gap
+Patagonia
+Zanzibar
+Reykjavik
+Tallinn
+Ljubljana
+Vladivostok
+Socotra
+The Gobi Desert
+The Galápagos Islands
+Winchester Mystery House

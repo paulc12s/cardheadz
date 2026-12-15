@@ -1,0 +1,353 @@
+import { parseList, formatList, formatWords, encodeShare, decodeShare, MAX_WORD, LEVELS } from './words.js';
+import { fit, fontsReady } from './fit.js';
+import { playRound, askForMotion } from './game.js';
+import { sound, unlock } from './sound.js';
+
+const app = document.getElementById('app');
+const COLORS = ['#ff8a1f', '#ffd21f', '#ff94c9', '#62c6ff', '#bda6ff', '#ff6f61'];
+const KEY = 'cardheadz';
+
+// ---------- saved state ----------
+const state = Object.assign(
+  { seconds: 60, tilt: true, sound: true, level: 'easy', teams: [], turn: 0, best: {}, queues: {}, lists: [] },
+  (() => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } })());
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { toast('This browser is not letting cardheadz save. Scores and lists will be lost when you close it.'); }
+};
+let builtIn = [];
+const decks = () => [...state.lists, ...builtIn].map((d, i) => ({ ...d, color: COLORS[i % COLORS.length] }));
+
+// ---------- helpers ----------
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined) continue;
+    if (typeof v === 'string') el.setAttribute(k === 'className' ? 'class' : k, v);
+    else el[k] = v;
+  }
+  el.append(...kids.flat().filter(k => k !== null && k !== undefined));
+  return el;
+}
+const btn = (className, text, onclick, more) => h('button', { type: 'button', className, onclick, ...more }, text);
+const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+let toastTimer;
+function toast(message) {
+  const t = document.getElementById('toast');
+  t.textContent = message;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 4500);
+}
+
+// ---------- screens ----------
+let fitters = [];
+let shownWidth = 0;
+function fitted(tag, text, capHeight, props) {
+  const el = h(tag, props);
+  fitters.push(() => {
+    const cs = getComputedStyle(el);
+    fit(el, text, el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), capHeight, 1);
+  });
+  return el;
+}
+const refit = () => { shownWidth = innerWidth; fitters.forEach(f => f()); };
+addEventListener('resize', () => { if (innerWidth !== shownWidth) refit(); });
+
+function draw(render) {
+  fitters = [];
+  app.replaceChildren(...render().filter(Boolean));
+  refit();
+}
+
+// Every screen but home sits one history entry deep, so the back gesture goes home.
+function show(render, color, isHome = false) {
+  const swap = () => {
+    document.body.style.setProperty('--ground', color ?? '');
+    document.querySelector('meta[name=theme-color]').content = color ?? '#ffffff';
+    draw(render);
+    scrollTo(0, 0);
+  };
+  if (!isHome && !history.state?.deep) history.pushState({ deep: true }, '');
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // The screen still changes if the animation is skipped, so a skip is not an error.
+    const t = document.startViewTransition(swap);
+    for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
+  } else swap();
+}
+let round = null;
+addEventListener('popstate', () => { round?.abort(); home(); });
+const goHome = () => history.state?.deep ? history.back() : home();
+const back = () => btn('link', 'All lists', goHome);
+
+function home() {
+  show(() => [
+    h('header', { className: 'bar pad' }, h('span', { className: 'mark' }, 'cardheadz'), btn('link', 'Add a list', () => editor())),
+    settings(),
+    state.teams.length ? scoreboard() : null,
+    h('nav', { 'aria-label': 'Word lists' }, decks().map(d => {
+      const b = fitted('button', d.name, 44, { type: 'button', className: 'band', onclick: () => deckScreen(d) });
+      b.style.setProperty('--c', d.color);
+      return b;
+    })),
+  ], null, true);
+}
+
+function choice(label, value, options, onpick) {
+  return h('select', { 'aria-label': label, onchange: e => { onpick(options[e.target.selectedIndex][0]); save(); } },
+    options.map(([v, text]) => h('option', { selected: v === value }, text)));
+}
+function settings() {
+  const times = [[30, '30 seconds'], [45, '45 seconds'], [60, '1 minute'], [90, '90 seconds'], [120, '2 minutes'], [180, '3 minutes'], [300, '5 minutes']];
+  return h('p', { className: 'sentence pad' },
+    'Rounds last ', choice('Round length', state.seconds, times, v => { state.seconds = v; }),
+    '. Answer by ', choice('How to answer', state.tilt, [[true, 'tilting'], [false, 'tapping']], v => { state.tilt = v; }),
+    '. Score for ', choice('Teams', state.teams.length, [[0, 'just me'], ...[2, 3, 4, 5, 6].map(n => [n, n + ' teams'])], n => {
+      state.teams = Array.from({ length: n }, (_, i) => state.teams[i] ?? { name: 'Team ' + (i + 1), score: 0 });
+      if (state.turn >= n) state.turn = 0;
+      home();
+    }),
+    '. Sound is ', choice('Sound', state.sound, [[true, 'on'], [false, 'off']], v => { state.sound = sound.on = v; }), '.');
+}
+function scoreboard() {
+  const rename = (t, i) => e => { t.name = e.target.value.trim() || 'Team ' + (i + 1); e.target.value = t.name; save(); };
+  return h('section', { className: 'scores pad', 'aria-label': 'Scores' },
+    h('ul', {}, state.teams.map((t, i) => h('li', {},
+      h('input', { value: t.name, 'aria-label': `Name of team ${i + 1}`, maxlength: '24', onchange: rename(t, i) }),
+      i === state.turn
+        ? h('span', { className: 'turn' }, 'up next')
+        : btn('link turn', 'go next', () => { state.turn = i; save(); home(); }, { 'aria-label': `${t.name} go next` }),
+      h('b', {}, String(t.score))))),
+    state.teams.some(t => t.score) ? btn('link', 'Reset scores', () => {
+      if (!confirm('Set every score back to 0?')) return;
+      state.teams.forEach(t => { t.score = 0; });
+      state.turn = 0;
+      save();
+      home();
+    }) : null);
+}
+
+// The part of a list the chosen level covers. Scores and unused words are kept per level.
+function atLevel(list) {
+  const level = list.levels?.[state.level]?.length ? state.level : 'all';
+  return level === 'all' ? { ...list, level, key: list.id } : { ...list, level, key: `${list.id}:${level}`, words: list.levels[level] };
+}
+function levelPicker(list, current, onpick) {
+  if (!list.levels) return null;
+  const options = [...LEVELS.filter(l => list.levels[l].length), 'all'];
+  return h('div', { className: 'levels', role: 'group', 'aria-label': 'Level' }, options.map(l =>
+    btn('', l[0].toUpperCase() + l.slice(1), () => { state.level = l; save(); onpick(l); }, { 'aria-pressed': String(l === current), 'data-level': l })));
+}
+
+function deckScreen(list) {
+  const mine = state.lists.some(l => l.id === list.id);
+  const team = state.teams[state.turn];
+  const render = () => {
+    const deck = atLevel(list);
+    const repick = l => { draw(render); app.querySelector(`[data-level=${l}]`).focus({ preventScroll: true }); };
+    return [
+    h('header', { className: 'bar pad' }, back(), h('span', {}, plural(deck.words.length, 'word'))),
+    h('div', { className: 'pad' },
+      fitted('h1', deck.name, 120, { className: 'title' }),
+      h('p', { className: 'how' }, state.tilt
+        ? ['Hold the phone sideways on your forehead, screen facing your friends. Tip it ', h('b', {}, 'down'), ' when you get the word, ', h('b', {}, 'up'), ' to pass.']
+        : ['Hold the phone on your forehead, screen facing your friends. One of them taps ', h('b', {}, 'Got it'), ' or ', h('b', {}, 'Pass'), ' for you.']),
+      levelPicker(list, deck.level, repick),
+      btn('big', team ? `Start: ${team.name}` : 'Start', () => start(deck)),
+      state.best[deck.key] ? h('p', { className: 'how' }, `Best round so far: ${state.best[deck.key]}.`) : null,
+      h('div', { className: 'links' },
+        btn('link', 'Share list', () => share(list)),
+        mine ? btn('link', 'Edit', () => editor(list)) : null,
+        mine ? btn('link', 'Delete', () => {
+          if (!confirm(`Delete “${deck.name}”? This can’t be undone.`)) return;
+          state.lists = state.lists.filter(l => l.id !== deck.id);
+          for (const key of [list.id, ...LEVELS.map(l => `${list.id}:${l}`)]) { delete state.queues[key]; delete state.best[key]; }
+          save();
+          goHome();
+        }) : null),
+      h('details', {}, h('summary', { className: 'link' }, 'See the words'),
+        h('ul', { className: 'words' }, deck.words.map(w => h('li', {}, w))))),
+    ];
+  };
+  show(render, list.color);
+}
+
+// ---------- playing ----------
+async function start(deck) {
+  if (round) return;
+  round = new AbortController();
+  const { signal } = round;
+  unlock();
+  // Both of these must be requested inside the tap, before anything is awaited.
+  const motion = state.tilt ? askForMotion() : Promise.resolve(false);
+  if (matchMedia('(pointer: coarse)').matches) {
+    document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+  }
+  const tilt = await motion;
+  const noSensor = () => toast(window.isSecureContext
+    ? 'No motion sensor available, so this round is played by tapping.'
+    : 'Tilting needs an https:// address, so this round is played by tapping.');
+  if (state.tilt && !tilt) noSensor();
+
+  const valid = new Set(deck.words);
+  const queue = (state.queues[deck.key] ?? []).filter(w => valid.has(w));
+  const results = signal.aborted ? null
+    : await playRound({ deck, queue, seconds: state.seconds, tilt, color: deck.color, signal, onNoSensor: noSensor });
+  round = null;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  state.queues[deck.key] = queue;
+  save();
+  if (results) finishRound(deck, results);
+}
+
+function finishRound(deck, results) {
+  const team = state.teams[state.turn];
+  const before = team?.score ?? 0;
+  const oldBest = state.best[deck.key] ?? 0;
+  if (team) state.turn = (state.turn + 1) % state.teams.length;
+
+  const says = { correct: 'got it', pass: 'passed', time: 'ran out of time' };
+  const render = () => {
+    const score = results.filter(r => r.result === 'correct').length;
+    if (team) team.score = before + score;
+    state.best[deck.key] = Math.max(oldBest, score);
+    save();
+    const next = state.teams[state.turn];
+    const verdict = team ? state.teams.map(t => `${t.name} has ${t.score}`).join(', ') + '.'
+      : !oldBest ? `Out of ${plural(results.length, 'word')}.`
+      : score > oldBest ? `New best here. It was ${oldBest}.`
+      : `Best here: ${oldBest}.`;
+    return [
+      h('header', { className: 'bar pad' }, back(), btn('link', deck.level === 'all' ? deck.name : `${deck.name}, ${deck.level}`, () => deckScreen(decks().find(d => d.id === deck.id)))),
+      h('div', { className: 'pad' },
+        fitted('h1', `${score} right`, 130, { className: 'total' }),
+        h('p', { className: 'verdict' }, verdict),
+        btn('big', next ? `Next: ${next.name}` : 'Play again', () => start(deck)),
+        results.length ? h('p', {}, 'Wrong call? Tap a word to change it.') : null,
+        h('ul', { className: 'results' }, results.map((r, i) => h('li', {},
+          h('button', {
+            type: 'button',
+            'aria-pressed': String(r.result === 'correct'),
+            onclick: () => {
+              r.result = r.result === 'correct' ? 'pass' : 'correct';
+              const y = scrollY;
+              draw(render);
+              scrollTo(0, y);
+              app.querySelectorAll('.results button')[i].focus({ preventScroll: true });
+            },
+          }, h('span', { className: 'w' }, r.word), h('span', { className: 's' }, says[r.result])))))),
+    ];
+  };
+  show(render, deck.color);
+}
+
+// ---------- adding, editing and sharing lists ----------
+function editor(deck, draft = deck) {
+  const name = h('input', { value: draft?.name ?? '', maxlength: '40', autocomplete: 'off' });
+  const words = h('textarea', { spellcheck: 'false', placeholder: 'One per line' });
+  words.value = draft ? formatWords(draft) : '';
+  const count = h('span');
+  const submit = h('button', { type: 'submit', className: 'big' });
+  const isUrl = () => /^https?:\/\/\S+$/i.test(words.value.trim());
+  const update = () => {
+    const n = isUrl() ? 0 : parseList(words.value).words.length;
+    count.textContent = n ? `Words (${n})` : 'Words';
+    submit.textContent = isUrl() ? 'Fetch list' : 'Save list';
+  };
+  words.oninput = update;
+  const fill = list => {
+    if (!list.words.length) return toast('No words found in that. Put one word or phrase on each line.');
+    words.value = formatWords(list);
+    if (list.name && !name.value.trim()) name.value = list.name.slice(0, 40);
+    update();
+  };
+  const file = h('input', { type: 'file', accept: '.txt,.csv,.json,text/plain,text/csv,application/json', 'aria-label': 'Open a file' });
+  file.onchange = async () => {
+    const f = file.files[0];
+    if (f) fill(parseList(await f.text(), f.name));
+    file.value = '';
+  };
+
+  async function fetchList() {
+    const url = words.value.trim();
+    submit.disabled = true;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status);
+      if (/text\/html/.test(res.headers.get('content-type') ?? '')) toast('That link is a web page, not a plain word list. Link to the raw file instead.');
+      else fill(parseList(await res.text(), new URL(url).pathname));
+    } catch { toast('Couldn’t fetch that link. The site may block other pages from reading it. Copy the words and paste them here.'); }
+    submit.disabled = false;
+  }
+  const onsubmit = e => {
+    e.preventDefault();
+    if (isUrl()) return fetchList();
+    const list = parseList(words.value);
+    const title = name.value.trim() || list.name;
+    if (!title) { name.focus(); return toast('Give the list a name.'); }
+    if (!list.words.length) { words.focus(); return toast('Add at least one word.'); }
+    const saved = { id: deck?.id ?? 'my-' + Date.now().toString(36), name: title.slice(0, 40), words: list.words, levels: list.levels };
+    state.lists = deck ? state.lists.map(l => l.id === deck.id ? saved : l) : [saved, ...state.lists];
+    save();
+    deckScreen(decks().find(d => d.id === saved.id));
+  };
+  update();
+  show(() => [
+    h('header', { className: 'bar pad' }, back()),
+    h('form', { className: 'pad', onsubmit },
+      h('h1', {}, deck ? 'Edit list' : draft ? 'Someone sent you a list' : 'Add a list'),
+      h('label', { className: 'field' }, h('span', {}, 'Name'), name),
+      h('label', { className: 'field' }, count, words),
+      h('p', { className: 'hint' }, `Type or paste words, up to ${MAX_WORD} characters each. You can also paste a link to a list, or `,
+        h('span', { className: 'filepick link' }, 'open a file', file), ' (.txt, .csv or .json). For levels, put ## Easy, ## Medium or ## Hard on a line above the words.'),
+      submit),
+  ]);
+}
+
+async function share(deck) {
+  try {
+    const url = `${location.origin}${location.pathname}#list=${await encodeShare(deck)}`;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: deck.name, url });
+    await navigator.clipboard.writeText(url);
+    toast('Link copied. Anyone who opens it gets this list.');
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    try {
+      await navigator.clipboard.writeText(formatList(deck));
+      toast('Couldn’t make a link, so the words were copied instead.');
+    } catch { toast('This browser won’t share or copy from here. Open “See the words” and copy them by hand.'); }
+  }
+}
+
+async function openShared() {
+  const code = location.hash.match(/^#list=([\w-]+)/)?.[1];
+  if (!code) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const list = await decodeShare(code);
+    if (!list.words.length) throw new Error('empty');
+    editor(undefined, list);
+  } catch { toast('That link is damaged or incomplete. Ask for it again.'); }
+}
+addEventListener('hashchange', openShared);
+
+// ---------- go ----------
+async function loadBuiltIn() {
+  const get = async path => {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(path);
+    return res;
+  };
+  const ids = await (await get('lists/index.json')).json();
+  return Promise.all(ids.map(async id => ({ id, ...parseList(await (await get(`lists/${id}.txt`)).text()) })));
+}
+
+sound.on = state.sound;
+if (history.state?.deep) history.replaceState(null, '');
+const [lists] = await Promise.all([loadBuiltIn().catch(() => null), fontsReady()]);
+if (lists) builtIn = lists;
+else toast('The built-in lists didn’t load. Check your connection and reload.');
+home();
+await openShared();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

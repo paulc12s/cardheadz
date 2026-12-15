@@ -1,0 +1,168 @@
+# Characters
+
+## Easy
+Harry Potter
+Batman
+Darth Vader
+Mickey Mouse
+Homer Simpson
+Wonder Woman
+Super Mario
+Winnie-the-Pooh
+Barbie
+The Grinch
+Spider-Man
+Cinderella
+Peter Pan
+Yoda
+Santa Claus
+Bugs Bunny
+The Joker
+Elsa
+Pinocchio
+Shrek
+Pikachu
+The Tooth Fairy
+Scooby-Doo
+The Hulk
+Little Red Riding Hood
+Buzz Lightyear
+Kermit the Frog
+Captain Hook
+Snow White
+Sonic the Hedgehog
+Donald Duck
+Superman
+The Little Mermaid
+Garfield
+SpongeBob SquarePants
+Woody
+Simba
+Iron Man
+The Easter Bunny
+Nemo
+Aladdin
+Olaf
+Cookie Monster
+Minnie Mouse
+Captain America
+Thor
+Rapunzel
+Moana
+Elmo
+Humpty Dumpty
+Snoopy
+Dora the Explorer
+The Cat in the Hat
+
+## Medium
+Sherlock Holmes
+Dracula
+James Bond
+Gollum
+Robin Hood
+Gandalf
+Frankenstein's monster
+Hermione Granger
+King Arthur
+Indiana Jones
+Sleeping Beauty
+Tarzan
+Captain Jack Sparrow
+Alice in Wonderland
+Lara Croft
+Hercules
+Katniss Everdeen
+Willy Wonka
+Romeo
+Cruella de Vil
+Hamlet
+Chewbacca
+Medusa
+Zorro
+The Big Bad Wolf
+Voldemort
+Goldilocks
+Paddington Bear
+King Kong
+Mary Poppins
+Princess Leia
+Popeye
+The Mad Hatter
+Forrest Gump
+Miss Piggy
+Zeus
+Hannibal Lecter
+The Wicked Witch of the West
+Edward Cullen
+Charlie Brown
+Tinker Bell
+Rocky Balboa
+The Terminator
+Wolverine
+Catwoman
+Princess Peach
+Walter White
+Michael Scott
+Oscar the Grouch
+Ebenezer Scrooge
+The Headless Horseman
+Nancy Drew
+Maleficent
+Deadpool
+
+## Hard
+Atticus Finch
+Captain Ahab
+Jay Gatsby
+Holden Caulfield
+Heathcliff
+Miss Havisham
+Don Quixote
+Sancho Panza
+Ignatius J. Reilly
+Jean Valjean
+Quasimodo
+Cyrano de Bergerac
+Lady Macbeth
+Iago
+Falstaff
+Ophelia
+Puck
+Beowulf
+Grendel
+Gilgamesh
+Anansi
+Baba Yaga
+Rumpelstiltskin
+Bluebeard
+Hester Prynne
+Boo Radley
+Scout Finch
+Big Brother
+Winston Smith
+Randle McMurphy
+Nurse Ratched
+Yossarian
+Phileas Fogg
+Tom Ripley
+Philip Marlowe
+Hercule Poirot
+Miss Marple
+Ford Prefect
+Marvin the Paranoid Android
+Paul Atreides
+HAL 9000
+Norman Bates
+Travis Bickle
+Keyser Söze
+The Dude
+Rick Deckard
+Ellen Ripley
+Max Headroom
+Tyler Durden
+Dorian Gray
+Anna Karenina
+Raskolnikov
+Gregor Samsa
+Bartleby the Scrivener

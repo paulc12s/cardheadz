@@ -1,0 +1,171 @@
+# Animals
+
+## Easy
+Elephant
+Giraffe
+Penguin
+Kangaroo
+Octopus
+Crocodile
+Flamingo
+Cheetah
+Squirrel
+Owl
+Polar bear
+Dolphin
+Gorilla
+Camel
+Bat
+Skunk
+Koala
+Great white shark
+Goldfish
+Rooster
+Butterfly
+Panda
+Snail
+Frog
+Wolf
+Hamster
+Parrot
+Blue whale
+Zebra
+Rhinoceros
+Goat
+Donkey
+Tiger
+Pigeon
+Crab
+Reindeer
+Worm
+Lion
+Horse
+Cow
+Pig
+Sheep
+Rabbit
+Duck
+Monkey
+Snake
+Bear
+Turtle
+Spider
+Bee
+Eagle
+Mouse
+Hippopotamus
+Dog
+Cat
+
+## Medium
+Hedgehog
+Sloth
+Platypus
+Jellyfish
+Peacock
+Chameleon
+Rattlesnake
+Lobster
+Raccoon
+Seahorse
+Ostrich
+Beaver
+Porcupine
+Moose
+Walrus
+Tarantula
+Meerkat
+Vulture
+Alpaca
+Armadillo
+Orangutan
+Pug
+Tortoise
+Scorpion
+Otter
+Ladybug
+Hummingbird
+Komodo dragon
+Guinea pig
+Stingray
+Mosquito
+Lemur
+Chinchilla
+Hyena
+Jaguar
+Pelican
+Toucan
+Swordfish
+Buffalo
+Ferret
+Dragonfly
+Praying mantis
+Iguana
+Woodpecker
+Warthog
+Badger
+Mole
+Sea lion
+Puffin
+Bald eagle
+Grasshopper
+Piranha
+Tasmanian devil
+Dalmatian
+
+## Hard
+Axolotl
+Pangolin
+Okapi
+Capybara
+Aardvark
+Narwhal
+Quokka
+Tapir
+Blobfish
+Dugong
+Cassowary
+Echidna
+Fennec fox
+Wombat
+Wolverine
+Gharial
+Saiga
+Aye-aye
+Kinkajou
+Binturong
+Fossa
+Naked mole-rat
+Shoebill
+Kakapo
+Hoatzin
+Proboscis monkey
+Tarsier
+Slow loris
+Markhor
+Gerenuk
+Dik-dik
+Mantis shrimp
+Coelacanth
+Anglerfish
+Cuttlefish
+Nudibranch
+Tardigrade
+Sea cucumber
+Vampire squid
+Goblin shark
+Horseshoe crab
+Caracal
+Serval
+Pika
+Numbat
+Bandicoot
+Caiman
+Gila monster
+Thorny devil
+Olm
+Star-nosed mole
+Secretary bird
+Marabou stork
+Oarfish
+Tuatara

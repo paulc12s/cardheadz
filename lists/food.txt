@@ -1,0 +1,169 @@
+# Food & Drink
+
+## Easy
+Spaghetti
+Pancakes
+Popcorn
+Hot dog
+Taco
+Pineapple
+Ice cream
+Burrito
+Garlic bread
+Pickle
+Marshmallow
+Peanut butter
+Donut
+Watermelon
+Milkshake
+Bacon
+Pretzel
+Coconut
+Nachos
+Chicken nuggets
+Waffle
+Cotton candy
+Broccoli
+Mustard
+Lemonade
+Mac and cheese
+Apple pie
+Toast
+Honey
+Pizza
+Jell-O
+Scrambled eggs
+Hamburger
+French fries
+Banana
+Carrot
+Cheese
+Chocolate
+Ketchup
+Coffee
+Orange juice
+Cupcake
+Strawberry
+Cookie
+Corn on the cob
+Grilled cheese
+Cereal
+Salad
+Milk
+Mashed potatoes
+Lollipop
+Steak
+Soup
+
+## Medium
+Sushi
+Guacamole
+Croissant
+Cheesecake
+Avocado
+Espresso
+Fish and chips
+Lasagna
+Oyster
+Ramen
+Fondue
+Curry
+Hummus
+Champagne
+Chili
+Baguette
+Tiramisu
+Maple syrup
+Dumplings
+Caesar salad
+Banana split
+Paella
+Oatmeal
+Kebab
+Gingerbread
+Shrimp cocktail
+Falafel
+Brussels sprouts
+Smoothie
+Fortune cookie
+Onion rings
+Martini
+Kimchi
+Pumpkin pie
+Meatballs
+Baked beans
+Wasabi
+Clam chowder
+Eggs Benedict
+Cinnamon roll
+Pomegranate
+Artichoke
+Coleslaw
+Beef jerky
+Root beer
+Margarita
+Quesadilla
+Key lime pie
+Asparagus
+Sauerkraut
+Crème brûlée
+Pad thai
+Cornbread
+Deviled eggs
+
+## Hard
+Haggis
+Durian
+Baba ghanoush
+Borscht
+Foie gras
+Escargot
+Kombucha
+Ceviche
+Tempeh
+Bouillabaisse
+Baked Alaska
+Ratatouille
+Limoncello
+Spanakopita
+Gazpacho
+Osso buco
+Poutine
+Pavlova
+Scrapple
+Okonomiyaki
+Injera
+Rambutan
+Jackfruit
+Vichyssoise
+Mole poblano
+Pierogi
+Gnocchi
+Lox
+Steak tartare
+Natto
+Beef Wellington
+Caviar
+Sweetbreads
+Absinthe
+Horchata
+Halloumi
+Tzatziki
+Bibimbap
+Moussaka
+Vegemite
+Marzipan
+Succotash
+Kohlrabi
+Rutabaga
+Aquavit
+Lutefisk
+Clafoutis
+Cioppino
+Chimichurri
+Galangal
+Sarsaparilla
+Turducken
+Black pudding
+Nasi goreng
+Star anise

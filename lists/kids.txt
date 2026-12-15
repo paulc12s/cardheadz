@@ -1,0 +1,163 @@
+# For Kids
+
+## Easy
+Dog
+Cat
+Banana
+Train
+Moon
+Pizza
+Ball
+Teddy bear
+Bus
+Fish
+Balloon
+Apple
+Bed
+Frog
+Ice cream
+Hat
+Duck
+Tree
+Cow
+Socks
+Rabbit
+Star
+Bath
+Pig
+Baby
+Snake
+Bee
+Egg
+Boat
+Sun
+Horse
+Cheese
+Chicken
+Shoes
+Car
+Flower
+Bird
+Cookie
+Milk
+Rain
+House
+Door
+Book
+Nose
+Hand
+Cup
+Cake
+Monkey
+Lion
+Bear
+Truck
+
+## Medium
+Dinosaur
+Rainbow
+Princess
+Pirate
+Snowman
+Robot
+Birthday cake
+Spider
+Bicycle
+Rocket
+Dragon
+Sandcastle
+Superhero
+Tractor
+Witch
+Swing
+Carrot
+Elephant
+Airplane
+Shark
+Unicorn
+Drum
+Crown
+Ghost
+Monster
+Slide
+Fire truck
+Mermaid
+Puddle
+Glasses
+Butterfly
+Toothbrush
+Lollipop
+King
+Bubbles
+Treasure chest
+Pancakes
+Astronaut
+Penguin
+Volcano
+Fairy
+Magic wand
+Campfire
+Pumpkin
+Roller skates
+Trampoline
+Helicopter
+Umbrella
+Firefighter
+Popcorn
+Backpack
+Kite
+
+## Hard
+Submarine
+Igloo
+Telescope
+Skeleton
+Mummy
+Vampire
+Hibernation
+Caterpillar
+Cocoon
+Compass
+Magnet
+Microscope
+Tornado
+Earthquake
+Avalanche
+Hot air balloon
+Time machine
+Detective
+Scarecrow
+Parachute
+Boomerang
+Catapult
+Drawbridge
+Knight in armor
+Stegosaurus
+Triceratops
+Velociraptor
+Saturn
+Black hole
+Meteor
+Solar system
+Eclipse
+Lighthouse
+Waterfall
+Coral reef
+Quicksand
+Fossil
+Hieroglyphics
+Pharaoh
+Centaur
+Cyclops
+Werewolf
+Leprechaun
+Genie
+Crystal ball
+Ventriloquist
+Orchestra
+Xylophone
+Accordion
+Wheelbarrow
+Hourglass
+Tooth fairy
+Shooting star

@@ -1,0 +1,164 @@
+# TV Shows
+
+## Easy
+Friends
+The Simpsons
+Game of Thrones
+Stranger Things
+The Office
+Squid Game
+Peppa Pig
+Bluey
+Sesame Street
+Scooby-Doo
+Family Guy
+South Park
+The Walking Dead
+Survivor
+Jeopardy!
+Wheel of Fortune
+Star Trek
+Pokémon
+SpongeBob SquarePants
+The Muppet Show
+Wednesday
+The Mandalorian
+Modern Family
+Full House
+Breaking Bad
+Grey's Anatomy
+American Idol
+The Voice
+Dancing with the Stars
+The Bachelor
+Saturday Night Live
+Dora the Explorer
+Paw Patrol
+Tom and Jerry
+Teenage Mutant Ninja Turtles
+The Big Bang Theory
+The Price Is Right
+America's Got Talent
+Keeping Up with the Kardashians
+Power Rangers
+Blue's Clues
+Hannah Montana
+The Flintstones
+Family Feud
+Barney & Friends
+Teletubbies
+The Masked Singer
+Rugrats
+Mickey Mouse Clubhouse
+Who Wants to Be a Millionaire
+Looney Tunes
+
+## Medium
+Doctor Who
+Seinfeld
+The Crown
+Succession
+Lost
+Sherlock
+Black Mirror
+Ted Lasso
+The Sopranos
+Downton Abbey
+The X-Files
+The Golden Girls
+Baywatch
+Bridgerton
+The Wire
+Peaky Blinders
+Love Island
+The Traitors
+Cheers
+Frasier
+Mad Men
+Severance
+The Bear
+The White Lotus
+Gilmore Girls
+Law & Order
+Sex and the City
+Schitt's Creek
+Desperate Housewives
+The Last of Us
+House
+The Great British Bake Off
+RuPaul's Drag Race
+Buffy the Vampire Slayer
+Knight Rider
+Parks and Recreation
+Futurama
+Shark Tank
+Happy Days
+MythBusters
+Dexter
+Better Call Saul
+Brooklyn Nine-Nine
+New Girl
+How I Met Your Mother
+The Fresh Prince of Bel-Air
+M*A*S*H
+I Love Lucy
+The Brady Bunch
+Gossip Girl
+Yellowstone
+Curb Your Enthusiasm
+
+## Hard
+Fleabag
+Columbo
+Twin Peaks
+The A-Team
+Fawlty Towers
+The Leftovers
+Halt and Catch Fire
+Deadwood
+Carnivàle
+Firefly
+Battlestar Galactica
+Arrested Development
+Freaks and Geeks
+My So-Called Life
+The Prisoner
+The Larry Sanders Show
+Mystery Science Theater 3000
+Murder, She Wrote
+Quantum Leap
+ALF
+Mork & Mindy
+Pushing Daisies
+Veronica Mars
+Orphan Black
+The Americans
+Rectify
+Justified
+The Shield
+Six Feet Under
+Oz
+Homicide: Life on the Street
+Hill Street Blues
+St. Elsewhere
+Northern Exposure
+Dark
+Borgen
+The Bridge
+Broadchurch
+Luther
+Black Books
+Peep Show
+The IT Crowd
+Father Ted
+Red Dwarf
+Blackadder
+Absolutely Fabulous
+What We Do in the Shadows
+Station Eleven
+Patriot
+Party Down
+Flight of the Conchords
+The Rehearsal
+Slow Horses
+Detectorists

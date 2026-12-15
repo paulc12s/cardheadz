@@ -1,0 +1,166 @@
+# Movies
+
+## Easy
+Titanic
+Jaws
+The Matrix
+Frozen
+Jurassic Park
+Shrek
+The Lion King
+Star Wars
+Finding Nemo
+Home Alone
+Toy Story
+Barbie
+Back to the Future
+Ghostbusters
+The Wizard of Oz
+Avatar
+Rocky
+Up
+Top Gun
+E.T.
+King Kong
+Mary Poppins
+Elf
+Black Panther
+Moana
+Indiana Jones
+The Hunger Games
+Pirates of the Caribbean
+Wicked
+Cinderella
+Spider-Man
+Batman
+The Avengers
+Aladdin
+The Little Mermaid
+Harry Potter
+The Incredibles
+Cars
+Beauty and the Beast
+Inside Out
+Coco
+Despicable Me
+Kung Fu Panda
+The Lego Movie
+Wonder Woman
+Iron Man
+Godzilla
+Twilight
+Bambi
+Madagascar
+Monsters, Inc.
+Encanto
+
+## Medium
+Inception
+The Godfather
+Gladiator
+Oppenheimer
+Grease
+Forrest Gump
+Pulp Fiction
+Mean Girls
+Psycho
+Dirty Dancing
+The Shining
+Alien
+Die Hard
+Pretty Woman
+Parasite
+Get Out
+Love Actually
+The Terminator
+Ratatouille
+Men in Black
+Cast Away
+The Sixth Sense
+La La Land
+Dune
+Groundhog Day
+Legally Blonde
+Bridesmaids
+Paddington
+Casablanca
+The Truman Show
+Edward Scissorhands
+Mission: Impossible
+Kill Bill
+Goodfellas
+Fight Club
+The Notebook
+Beetlejuice
+Singin' in the Rain
+The Silence of the Lambs
+Ferris Bueller's Day Off
+The Breakfast Club
+The Princess Bride
+Interstellar
+The Dark Knight
+Saving Private Ryan
+The Devil Wears Prada
+Mrs. Doubtfire
+Anchorman
+The Hangover
+Speed
+Scarface
+Gone with the Wind
+Knives Out
+
+## Hard
+Some Like It Hot
+Citizen Kane
+Vertigo
+Rear Window
+Chinatown
+Blade Runner
+Donnie Darko
+The Big Lebowski
+Eraserhead
+Mulholland Drive
+Eyes Wide Shut
+A Clockwork Orange
+Dr. Strangelove
+Amélie
+Pan's Labyrinth
+Seven Samurai
+The Seventh Seal
+Metropolis
+Nosferatu
+Lawrence of Arabia
+Sunset Boulevard
+The Third Man
+Harold and Maude
+Being John Malkovich
+Memento
+Requiem for a Dream
+Withnail and I
+Brazil
+Fargo
+Barton Fink
+There Will Be Blood
+Synecdoche, New York
+The Lobster
+Koyaanisqatsi
+Rashomon
+Bicycle Thieves
+Breathless
+Paris, Texas
+Stalker
+Solaris
+Suspiria
+Repo Man
+Waiting for Guffman
+Rushmore
+In the Mood for Love
+Oldboy
+Delicatessen
+The Conversation
+Badlands
+Touch of Evil
+Videodrome
+Primer
+Moon
+Uncut Gems

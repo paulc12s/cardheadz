@@ -1,0 +1,168 @@
+# Jobs
+
+## Easy
+Firefighter
+Astronaut
+Dentist
+Plumber
+Magician
+Chef
+Pilot
+Lifeguard
+Hairdresser
+Farmer
+Judge
+Ballet dancer
+Vet
+Taxi driver
+Librarian
+Photographer
+Mail carrier
+Teacher
+Clown
+Soldier
+Mechanic
+Nurse
+Zookeeper
+Baker
+Police officer
+Fashion model
+Scientist
+Waiter
+Bus driver
+Babysitter
+Cheerleader
+Doctor
+Singer
+Actor
+Artist
+Cashier
+Construction worker
+Cowboy
+Garbage collector
+Janitor
+King
+Painter
+Pirate
+President
+Principal
+Race car driver
+Sailor
+Coach
+Truck driver
+Gardener
+Fisherman
+Security guard
+
+## Medium
+Detective
+Surgeon
+Bouncer
+Window cleaner
+Butcher
+DJ
+Referee
+Tattoo artist
+Beekeeper
+Stand-up comedian
+Accountant
+Architect
+Spy
+Barista
+Electrician
+Crossing guard
+Flight attendant
+Realtor
+Weather presenter
+Florist
+Stunt double
+Undertaker
+Personal trainer
+Politician
+Carpenter
+Eye doctor
+News anchor
+Wedding planner
+Lumberjack
+Museum guard
+Archaeologist
+Priest
+Tailor
+Conductor
+Jockey
+Software engineer
+Blacksmith
+Driving instructor
+Paramedic
+Pharmacist
+Lawyer
+Sushi chef
+Bodyguard
+Paparazzi
+Travel agent
+Chimney sweep
+Exterminator
+Interior designer
+Yoga instructor
+Umpire
+Mime
+Dog groomer
+Therapist
+Marine biologist
+
+## Hard
+Sommelier
+Taxidermist
+Cartographer
+Cryptographer
+Lexicographer
+Ventriloquist
+Phlebotomist
+Actuary
+Farrier
+Cooper
+Cobbler
+Haberdasher
+Milliner
+Falconer
+Luthier
+Glassblower
+Puppeteer
+Foley artist
+Best boy
+Gaffer
+Auctioneer
+Notary public
+Ombudsman
+Court stenographer
+Bailiff
+Ethnographer
+Entomologist
+Ornithologist
+Herpetologist
+Mycologist
+Volcanologist
+Paleontologist
+Seismologist
+Epidemiologist
+Anesthesiologist
+Podiatrist
+Chiropractor
+Orthodontist
+Doula
+Perfumer
+Cheesemonger
+Fishmonger
+Stevedore
+Sexton
+Town crier
+Lamplighter
+Chandler
+Fletcher
+Wheelwright
+Bookbinder
+Horologist
+Golf ball diver
+Professional mourner
+Ice sculptor
+Food stylist
