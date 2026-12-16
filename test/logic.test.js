@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseList, encodeShare, decodeShare, cleanWords, LEVELS } from '../js/words.js';
+import { deflateRawSync } from 'node:zlib';
+import { parseList, encodeShare, decodeShare, cleanWords, LEVELS, MAX_BYTES } from '../js/words.js';
 import { TiltDetector, upVector, facing } from '../js/tilt.js';
 
 test('plain text, title line, blanks and duplicates', () => {
@@ -21,6 +22,20 @@ test('share link round trip', async () => {
   const code = await encodeShare(list);
   assert.match(code, /^[\w-]+$/);
   assert.deepEqual(await decodeShare(code), list);
+});
+test('a share link that unpacks to something huge is refused', async () => {
+  const pack = size => deflateRawSync(Buffer.alloc(size, 'Cat\n')).toString('base64url');
+  assert.deepEqual((await decodeShare(pack(MAX_BYTES))).words, ['Cat']);
+  await assert.rejects(decodeShare(pack(MAX_BYTES + 1)), /too big/);
+  await assert.rejects(decodeShare(pack(150e6)), /too big/);
+});
+test('damaged share links are refused', async () => {
+  const code = await encodeShare({ name: 'N', words: ['Cat', 'Dog', 'Owl'] });
+  await assert.rejects(decodeShare(code.slice(0, code.length / 2)));
+});
+test('the biggest list allowed still goes round', async () => {
+  const list = { name: 'Big', words: Array.from({ length: 2000 }, (_, i) => String(i).padStart(4, '0') + 'ñ'.repeat(56)) };
+  assert.deepEqual(await decodeShare(await encodeShare(list)), list);
 });
 test('built-in lists are clean', () => {
   const dir = new URL('../lists/', import.meta.url);
