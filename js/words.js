@@ -2,6 +2,7 @@
 
 export const MAX_WORD = 60;
 export const MAX_WORDS = 2000;
+export const MAX_BYTES = 1_000_000; // far above any real list
 export const LEVELS = ['easy', 'medium', 'hard'];
 
 const firstCell = line => {
@@ -85,10 +86,28 @@ export async function encodeShare(list) {
   return btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
+// Stops as soon as the result passes the limit: a short link can be made to
+// unpack into more memory than a phone has.
+async function unpack(bytes, limit) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const decoder = new TextDecoder();
+  let text = '', size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.length;
+    if (size > limit) {
+      reader.cancel().catch(() => {});
+      throw new Error('too big');
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 export async function decodeShare(code) {
   const bin = atob(code.replaceAll('-', '+').replaceAll('_', '/'));
   const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-  return parseList(new TextDecoder().decode(await pipe(bytes, new DecompressionStream('deflate-raw'))));
+  return parseList(await unpack(bytes, MAX_BYTES));
 }
 
 export function shuffle(items, random = Math.random) {
