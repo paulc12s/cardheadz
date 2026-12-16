@@ -53,6 +53,28 @@ Serena Williams
 Julia Roberts
 Zendaya
 Miley Cyrus
+Shakira
+Jackie Chan
+Cristiano Ronaldo
+Pelé
+Bad Bunny
+BTS
+Pope Francis
+Mother Teresa
+The Beatles
+Eminem
+Morgan Freeman
+Samuel L. Jackson
+Kobe Bryant
+Stevie Wonder
+Dr. Seuss
+King Tut
+Whoopi Goldberg
+MrBeast
+Whitney Houston
+Shaquille O'Neal
+Bruno Mars
+Michelle Obama
 
 ## Medium
 Nelson Mandela
@@ -109,6 +131,32 @@ Thomas Edison
 Galileo
 Betty White
 Edgar Allan Poe
+The Dalai Lama
+Malala Yousafzai
+Naomi Osaka
+Jackie Robinson
+Harriet Tubman
+Frederick Douglass
+Maya Angelou
+Aretha Franklin
+Jimi Hendrix
+Confucius
+Pocahontas
+Sitting Bull
+Cesar Chavez
+Che Guevara
+Diego Maradona
+Yao Ming
+Hayao Miyazaki
+Lucille Ball
+Priyanka Chopra
+Celia Cruz
+Marco Polo
+Jane Goodall
+Yo-Yo Ma
+Louis Armstrong
+Nefertiti
+Roberto Clemente
 
 ## Hard
 Nikola Tesla
@@ -166,3 +214,31 @@ Mata Hari
 Evel Knievel
 Rosalind Franklin
 Tycho Brahe
+Srinivasa Ramanujan
+Wangari Maathai
+Toni Morrison
+Chinua Achebe
+Fela Kuti
+Miriam Makeba
+Umm Kulthum
+Rumi
+Omar Khayyam
+Ibn Battuta
+Mansa Musa
+Shaka Zulu
+Toussaint Louverture
+Simón Bolívar
+Rabindranath Tagore
+Sun Tzu
+Murasaki Shikibu
+Hokusai
+Wu Zetian
+Zheng He
+Katherine Johnson
+Chien-Shiung Wu
+Jean-Michel Basquiat
+Satyajit Ray
+Ravi Shankar
+Pablo Neruda
+Jorge Luis Borges
+Haile Selassie

@@ -1,4 +1,4 @@
-import { parseList, formatList, formatWords, encodeShare, decodeShare, MAX_WORD, LEVELS } from './words.js';
+import { parseList, formatList, formatWords, encodeShare, decodeShare, MAX_WORD, LEVELS, shuffle } from './words.js';
 import { fit, fontsReady } from './fit.js';
 import { playRound, askForMotion } from './game.js';
 import { sound, unlock } from './sound.js';
@@ -18,7 +18,7 @@ const KEY = 'cardheadz';
 
 // ---------- saved state ----------
 const state = Object.assign(
-  { seconds: 60, tilt: true, sound: true, level: 'easy', teams: [], turn: 0, best: {}, queues: {}, lists: [] },
+  { seconds: 60, tilt: true, sound: true, level: 'easy', teams: [], turn: 0, best: {}, seen: [], lists: [] },
   (() => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } })());
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -183,7 +183,7 @@ function deckScreen(list) {
         mine ? btn('link', 'Delete', () => {
           if (!confirm(`Delete “${deck.name}”? This can’t be undone.`)) return;
           state.lists = state.lists.filter(l => l.id !== deck.id);
-          for (const key of [list.id, ...LEVELS.map(l => `${list.id}:${l}`)]) { delete state.queues[key]; delete state.best[key]; }
+          for (const key of [list.id, ...LEVELS.map(l => `${list.id}:${l}`)]) delete state.best[key];
           save();
           goHome();
         }) : null),
@@ -198,6 +198,9 @@ function deckScreen(list) {
 // iPhone browsers give web pages no full-screen control; only an installed app gets the whole screen.
 const needsInstall = () => /iPhone/.test(navigator.userAgent) && !document.documentElement.requestFullscreen
   && !navigator.standalone && !matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+
+// "Tooth fairy" in one list and "The Tooth Fairy" in another count as the same word.
+const sameAs = w => w.toLowerCase().replace(/^the /, '');
 
 async function start(deck) {
   if (round) return;
@@ -214,13 +217,16 @@ async function start(deck) {
     : 'Tilting needs an https:// address, so this round is played by tapping.');
   if (state.tilt && !tilt) noSensor();
 
-  const valid = new Set(deck.words);
-  const queue = (state.queues[deck.key] ?? []).filter(w => valid.has(w));
+  // Words already shown, in any list or level, wait until the rest of this deck has been used.
+  const seen = new Set(state.seen);
+  const queue = shuffle(deck.words.filter(w => !seen.has(sameAs(w))));
   const results = signal.aborted ? null
     : await playRound({ deck, queue, seconds: state.seconds, tilt, color: deck.color, on: deck.on, signal, onNoSensor: noSensor });
   round = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  state.queues[deck.key] = queue;
+  const unseen = new Set(queue);
+  for (const w of deck.words) unseen.has(w) ? seen.delete(sameAs(w)) : seen.add(sameAs(w));
+  state.seen = [...seen];
   save();
   if (results) finishRound(deck, results);
 }
@@ -358,20 +364,28 @@ addEventListener('hashchange', openShared);
 
 // ---------- go ----------
 async function loadBuiltIn() {
-  const get = async path => {
-    const res = await fetch(path);
-    if (!res.ok) throw new Error(path);
-    return res;
+  const get = async (path, tries = 3) => {
+    try {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(path);
+      return await res.text();
+    } catch (e) {
+      if (tries <= 1) throw e;
+      await new Promise(r => setTimeout(r, 300));
+      return get(path, tries - 1);
+    }
   };
-  const ids = await (await get('lists/index.json')).json();
-  return Promise.all(ids.map(async id => ({ id, ...parseList(await (await get(`lists/${id}.txt`)).text()) })));
+  const ids = JSON.parse(await get('lists/index.json'));
+  // One file that will not load should not take the others with it.
+  const loaded = await Promise.all(ids.map(id => get(`lists/${id}.txt`).then(text => ({ id, ...parseList(text) }), () => null)));
+  return { lists: loaded.filter(Boolean), complete: !loaded.includes(null) };
 }
 
 sound.on = state.sound;
 if (history.state?.deep) history.replaceState(null, '');
-const [lists] = await Promise.all([loadBuiltIn().catch(() => null), fontsReady()]);
-if (lists) builtIn = lists;
-else toast('The built-in lists didn’t load. Check your connection and reload.');
+const [{ lists, complete }] = await Promise.all([loadBuiltIn().catch(() => ({ lists: [], complete: false })), fontsReady()]);
+builtIn = lists;
+if (!complete) toast(`${lists.length ? 'Some' : 'The'} built-in lists didn’t load. Check your connection and reload.`);
 home();
 await openShared();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

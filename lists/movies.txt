@@ -53,6 +53,18 @@ Bambi
 Madagascar
 Monsters, Inc.
 Encanto
+Mulan
+Space Jam
+The Karate Kid
+Zootopia
+How to Train Your Dragon
+Ice Age
+Jumanji
+Transformers
+Charlie and the Chocolate Factory
+Soul
+The Princess and the Frog
+KPop Demon Hunters
 
 ## Medium
 Inception
@@ -108,6 +120,26 @@ Speed
 Scarface
 Gone with the Wind
 Knives Out
+Crouching Tiger, Hidden Dragon
+Spirited Away
+My Neighbor Totoro
+Slumdog Millionaire
+Crazy Rich Asians
+Everything Everywhere All at Once
+Hidden Figures
+Selena
+Do the Right Thing
+Moonlight
+Life of Pi
+Us
+Friday
+Coming to America
+The Color Purple
+Creed
+Enter the Dragon
+Bend It Like Beckham
+Sister Act
+Airplane!
 
 ## Hard
 Some Like It Hot
@@ -164,3 +196,25 @@ Videodrome
 Primer
 Moon
 Uncut Gems
+City of God
+Y Tu Mamá También
+Akira
+Grave of the Fireflies
+Train to Busan
+Infernal Affairs
+Chungking Express
+Black Orpheus
+Daughters of the Dust
+Pather Panchali
+Lagaan
+RRR
+A Separation
+Persepolis
+Tampopo
+Ikiru
+Paris Is Burning
+Hoop Dreams
+Killer of Sheep
+Shoplifters
+Super Fly
+Grey Gardens

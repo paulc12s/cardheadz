@@ -54,6 +54,20 @@ The dentist
 Bakery
 Fire station
 Pyramids
+Africa
+Japan
+Canada
+Bank
+Barn
+Cave
+Pet store
+Stadium
+Ice rink
+Train station
+Treehouse
+Toy store
+Coffee shop
+Chicago
 
 ## Medium
 Venice
@@ -110,6 +124,31 @@ Pawn shop
 The DMV
 Route 66
 Monaco
+Kenya
+South Africa
+Morocco
+Cuba
+Peru
+Thailand
+Vietnam
+South Korea
+Nigeria
+New Orleans
+Istanbul
+Jerusalem
+Hong Kong
+Singapore
+Mumbai
+Rio de Janeiro
+Mount Kilimanjaro
+Mount Fuji
+The Nile
+Victoria Falls
+The Great Barrier Reef
+Harlem
+Farmers market
+Barbershop
+Subway station
 
 ## Hard
 Petra
@@ -167,3 +206,29 @@ Socotra
 The Gobi Desert
 The Galápagos Islands
 Winchester Mystery House
+Lalibela
+Great Zimbabwe
+Marrakesh
+Addis Ababa
+Kigali
+Borobudur
+Luang Prabang
+Varanasi
+Lhasa
+Tikal
+Teotihuacan
+Cartagena
+Salar de Uyuni
+Cusco
+Oaxaca
+Palau
+Tuvalu
+Bora Bora
+Eswatini
+Comoros
+Mesa Verde
+Canyon de Chelly
+The Okavango Delta
+Mombasa
+Isfahan
+The Forbidden City

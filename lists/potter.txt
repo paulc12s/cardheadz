@@ -53,6 +53,44 @@ The Great Hall
 Phoenix
 Love potion
 Owl post
+Cauldron
+Spell book
+Wizard
+Witch
+Goblin
+Giant
+Unicorn
+Dragon
+Troll
+Werewolf
+House-elf
+Centaur
+Toad
+Lumos
+Accio
+Alohomora
+Wizard's chess
+The flying car
+The cupboard under the stairs
+Hogwarts acceptance letter
+Gryffindor common room
+The House Cup
+Potions class
+Flying lesson
+Hagrid's hut
+Moving staircases
+Talking portraits
+Death Eater
+The Dark Mark
+The Sword of Gryffindor
+Three-headed dog
+The Quidditch World Cup
+The Knight Bus
+Gryffindor scarf
+Pumpkin juice
+Harry's glasses
+Seeker
+Detention
 
 ## Medium
 Polyjuice Potion
@@ -113,6 +151,55 @@ Avada Kedavra
 Nimbus 2000
 Triwizard Tournament
 Bertie Bott's Every Flavor Beans
+Riddikulus
+Stupefy
+Crucio
+Obliviate
+Petrificus Totalus
+Reparo
+Patronus
+Boggart
+Hippogriff
+Grindylow
+Cornish pixies
+Merpeople
+Parseltongue
+Animagus
+Squib
+Auror
+Floo Powder
+Portkey
+Apparition
+Quaffle
+Bludger
+Beater
+Chaser
+Firebolt
+Ollivanders
+Flourish and Blotts
+The Leaky Cauldron
+The Shrieking Shack
+The Astronomy Tower
+Malfoy Manor
+Privet Drive
+Beauxbatons
+Durmstrang
+The Yule Ball
+The Resurrection Stone
+Tom Riddle's diary
+Slytherin's locket
+Defense Against the Dark Arts
+Care of Magical Creatures
+Herbology
+Divination
+Transfiguration
+O.W.L.s
+Prefect
+Galleon
+Extendable Ears
+The Monster Book of Monsters
+The Black Lake
+The Unforgivable Curses
 
 ## Hard
 Nicolas Flamel
@@ -186,3 +273,58 @@ The Wronski Feint
 Chudley Cannons
 S.P.E.W.
 The Tale of the Three Brothers
+Hufflepuff's Cup
+Ravenclaw's Diadem
+Quick-Quotes Quill
+Probity Probe
+Foe-Glass
+Omnioculars
+Hand of Glory
+Spellotape
+Pepperup Potion
+Skele-Gro
+Amortentia
+Boomslang skin
+Devil's Snare
+Venomous Tentacula
+Mimbulus Mimbletonia
+Bubotuber pus
+Bowtruckle
+Niffler
+Kneazle
+Flobberworm
+Hungarian Horntail
+Norwegian Ridgeback
+Inferius
+Acromantula
+Veela
+Nargles
+Wrackspurt
+Metamorphmagus
+Legilimency
+Muffliato
+Protego
+Confundus Charm
+Bat-Bogey Hex
+Fiendfyre
+The Fidelius Charm
+Sonorus
+Impedimenta
+The Trace
+The Wizengamot
+The Department of Mysteries
+Eeylops Owl Emporium
+Zonko's Joke Shop
+Madam Puddifoot's Tea Shop
+The Hog's Head
+Spinner's End
+Shell Cottage
+Ottery St. Catchpole
+Skiving Snackboxes
+Puking Pastilles
+Cockroach Cluster
+Gobstones
+Cleansweep Seven
+Quidditch Through the Ages
+Hogwarts: A History
+Arithmancy

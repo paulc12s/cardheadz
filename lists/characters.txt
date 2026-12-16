@@ -54,6 +54,27 @@ Humpty Dumpty
 Snoopy
 Dora the Explorer
 The Cat in the Hat
+Hello Kitty
+Goku
+Dory
+Mulan
+Black Panther
+Luigi
+Frosty the Snowman
+Rudolph the Red-Nosed Reindeer
+Mufasa
+Bluey
+Princess Tiana
+Godzilla
+Optimus Prime
+Big Bird
+Cupid
+The Gingerbread Man
+Donkey Kong
+Pac-Man
+Wednesday Addams
+Puss in Boots
+Miles Morales
 
 ## Medium
 Sherlock Holmes
@@ -110,6 +131,33 @@ The Headless Horseman
 Nancy Drew
 Maleficent
 Deadpool
+Totoro
+Sailor Moon
+Naruto
+Ash Ketchum
+Princess Zelda
+Kirby
+Bowser
+Anubis
+Storm
+Ali Baba
+Sinbad the Sailor
+Scheherazade
+The Sphinx
+The Minotaur
+Loki
+Inspector Gadget
+Carmen Sandiego
+Mr. Miyagi
+Morpheus
+Lando Calrissian
+La Llorona
+Paul Bunyan
+John Henry
+Bigfoot
+The Loch Ness Monster
+Astro Boy
+Pippi Longstocking
 
 ## Hard
 Atticus Finch
@@ -166,3 +214,25 @@ Anna Karenina
 Raskolnikov
 Gregor Samsa
 Bartleby the Scrivener
+Sun Wukong
+Quetzalcoatl
+Okonkwo
+Janie Crawford
+Bigger Thomas
+Easy Rawlins
+Aureliano Buendía
+Prince Genji
+Spike Spiegel
+Solid Snake
+GLaDOS
+Zatoichi
+Omar Little
+John Shaft
+Inigo Montoya
+Pecos Bill
+Momotaro
+Koschei the Deathless
+Sisyphus
+Enkidu
+Motoko Kusanagi
+Offred

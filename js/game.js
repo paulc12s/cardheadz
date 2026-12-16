@@ -17,7 +17,7 @@ export async function askForMotion() {
   try { return await E.requestPermission() !== 'denied'; } catch { return false; }
 }
 
-// queue: words left over from earlier rounds, changed in place.
+// queue: words not shown in earlier rounds, changed in place.
 // Resolves to [{word, result: 'correct' | 'pass' | 'time'}], or null if called off.
 export function playRound({ deck, queue, seconds, tilt, color, on: textColor, signal, onNoSensor }) {
   return new Promise(resolve => {

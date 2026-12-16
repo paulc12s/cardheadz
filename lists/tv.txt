@@ -52,6 +52,18 @@ Rugrats
 Mickey Mouse Clubhouse
 Who Wants to Be a Millionaire
 Looney Tunes
+Avatar: The Last Airbender
+Dragon Ball Z
+That's So Raven
+Family Matters
+The Powerpuff Girls
+iCarly
+Bob's Burgers
+The Amazing Race
+American Ninja Warrior
+The Daily Show
+Mister Rogers' Neighborhood
+Monday Night Football
 
 ## Medium
 Doctor Who
@@ -106,6 +118,31 @@ The Brady Bunch
 Gossip Girl
 Yellowstone
 Curb Your Enthusiasm
+Abbott Elementary
+The Jeffersons
+Living Single
+A Different World
+Black-ish
+Fresh Off the Boat
+Ugly Betty
+Jane the Virgin
+Never Have I Ever
+Money Heist
+Lupin
+Shōgun
+Iron Chef
+Planet Earth
+Cosmos
+Reading Rainbow
+Soul Train
+Naruto
+One Piece
+The Twilight Zone
+Atlanta
+Insecure
+Narcos
+Unsolved Mysteries
+Antiques Roadshow
 
 ## Hard
 Fleabag
@@ -162,3 +199,24 @@ Flight of the Conchords
 The Rehearsal
 Slow Horses
 Detectorists
+Reservation Dogs
+Ramy
+Kim's Convenience
+Extraordinary Attorney Woo
+Crash Landing on You
+Terrace House
+Cowboy Bebop
+Neon Genesis Evangelion
+Takeshi's Castle
+Pose
+Treme
+I May Destroy You
+Chewing Gum
+The Boondocks
+In Living Color
+Sacred Games
+Call My Agent!
+Lovecraft Country
+Pachinko
+Gomorrah
+Derry Girls
