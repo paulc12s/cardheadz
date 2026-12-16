@@ -116,17 +116,19 @@ function choice(label, value, options, onpick) {
   return h('select', { 'aria-label': label, onchange: e => { onpick(options[e.target.selectedIndex][0]); save(); } },
     options.map(([v, text]) => h('option', { selected: v === value }, text)));
 }
+// A choice and its full stop, kept on one line.
+const ending = (...args) => h('span', { className: 'ending' }, choice(...args), '.');
 function settings() {
   const times = [[30, '30 seconds'], [45, '45 seconds'], [60, '1 minute'], [90, '90 seconds'], [120, '2 minutes'], [180, '3 minutes'], [300, '5 minutes']];
   return h('p', { className: 'sentence pad' },
-    'Rounds last ', choice('Round length', state.seconds, times, v => { state.seconds = v; }),
-    '. Answer by ', choice('How to answer', state.tilt, [[true, 'tilting'], [false, 'tapping']], v => { state.tilt = v; }),
-    '. Score for ', choice('Teams', state.teams.length, [[0, 'just me'], ...[2, 3, 4, 5, 6].map(n => [n, n + ' teams'])], n => {
+    'Rounds last ', ending('Round length', state.seconds, times, v => { state.seconds = v; }),
+    ' Answer by ', ending('How to answer', state.tilt, [[true, 'tilting'], [false, 'tapping']], v => { state.tilt = v; }),
+    ' Score for ', ending('Teams', state.teams.length, [[0, 'just me'], ...[2, 3, 4, 5, 6].map(n => [n, n + ' teams'])], n => {
       state.teams = Array.from({ length: n }, (_, i) => state.teams[i] ?? { name: 'Team ' + (i + 1), score: 0 });
       if (state.turn >= n) state.turn = 0;
       home();
     }),
-    '. Sound is ', choice('Sound', state.sound, [[true, 'on'], [false, 'off']], v => { state.sound = sound.on = v; }), '.');
+    ' Sound is ', ending('Sound', state.sound, [[true, 'on'], [false, 'off']], v => { state.sound = sound.on = v; }));
 }
 function scoreboard() {
   const rename = (t, i) => e => { t.name = e.target.value.trim() || 'Team ' + (i + 1); e.target.value = t.name; save(); };
