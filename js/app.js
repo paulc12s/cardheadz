@@ -78,7 +78,9 @@ function draw(render) {
 }
 
 // Every screen but home sits one history entry deep, so the back gesture goes home.
+let onHome = false;
 function show(render, { color = CREAM, on = INK } = {}, isHome = false) {
+  onHome = isHome;
   const swap = () => {
     document.body.style.setProperty('--ground', color);
     document.body.style.setProperty('--fg', on);
@@ -196,6 +198,16 @@ function deckScreen(list) {
 
 // ---------- playing ----------
 // iPhone browsers give web pages no full-screen control; only an installed app gets the whole screen.
+const installed = () => navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+
+// An iPhone home-screen app can stop getting motion readings after time in the
+// background, until it is reopened. Coming back to the home screen, start afresh.
+let awayAt = 0, wasAway = false;
+addEventListener('visibilitychange', () => {
+  if (document.hidden) { awayAt = Date.now(); wasAway = true; return; }
+  if (installed() && onHome && !round && Date.now() - awayAt > 30_000) location.reload();
+});
+
 const needsInstall = () => /iPhone/.test(navigator.userAgent) && !document.documentElement.requestFullscreen
   && !navigator.standalone && !matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 
@@ -211,10 +223,15 @@ async function start(deck) {
   const motion = state.tilt ? askForMotion() : Promise.resolve(false);
   document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })
     .then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
-  const tilt = await motion;
-  const noSensor = () => toast(window.isSecureContext
-    ? 'No motion sensor available, so this round is played by tapping.'
-    : 'Tilting needs an https:// address, so this round is played by tapping.');
+  const access = await motion;
+  const tilt = access === 'on';
+  const noSensor = () => toast(!window.isSecureContext
+    ? 'Tilting needs an https:// address, so this round is played by tapping.'
+    : access === 'refused'
+      ? 'Motion access was turned down, so this round is played by tapping. To tilt, close cardheadz, open it again and tap Allow.'
+      : wasAway && installed()
+        ? 'Tilting stopped responding, so this round is played by tapping. Close cardheadz and open it again to fix it.'
+        : 'No motion sensor available, so this round is played by tapping.');
   if (state.tilt && !tilt) noSensor();
 
   // Words already shown, in any list or level, wait until the rest of this deck has been used.
