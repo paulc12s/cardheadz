@@ -9,12 +9,13 @@ const el = (tag, cls, text) => Object.assign(document.createElement(tag), { clas
 const button = (text, onclick, cls) => Object.assign(el('button', cls, text), { type: 'button', onclick });
 
 // Must be called from a tap: iOS only shows its motion prompt then.
+// 'on', 'refused', or 'none' when there is no sensor to ask for.
 export async function askForMotion() {
   const E = window.DeviceOrientationEvent;
-  if (!E || !window.isSecureContext) return false;
-  if (typeof E.requestPermission !== 'function') return true;
+  if (!E || !window.isSecureContext) return 'none';
+  if (typeof E.requestPermission !== 'function') return 'on';
   // An unanswered prompt is not a no: if no readings arrive, the round falls back to tapping.
-  try { return await E.requestPermission() !== 'denied'; } catch { return false; }
+  try { return await E.requestPermission() === 'denied' ? 'refused' : 'on'; } catch { return 'none'; }
 }
 
 // queue: words not shown in earlier rounds, changed in place.
@@ -196,8 +197,8 @@ export function playRound({ deck, queue, seconds, tilt, color, on: textColor, si
     keepAwake();
     if (tilt) {
       wait();
-      // Laptops accept the listener but never send a reading.
-      sensorTimer = setTimeout(() => { if (!sawSensor && phase === 'wait') { onNoSensor(); playByTouch(); } }, 1200);
+      // Laptops accept the listener but never send a reading. A phone's sensor can take a moment to wake.
+      sensorTimer = setTimeout(() => { if (!sawSensor && phase === 'wait') { onNoSensor(); playByTouch(); } }, 3000);
     } else count(3);
   });
 }
