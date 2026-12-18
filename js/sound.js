@@ -25,9 +25,10 @@ const tunes = {
   pass: () => { note(260, 0, 0.14); note(185, 0.1, 0.25); },
   tick: () => note(880, 0, 0.07, 'square', 0.12),
   go: () => note(1320, 0, 0.35),
+  win: () => { [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.13, i === 3 ? 0.6 : 0.16)); },
   time: () => { for (const at of [0, 0.22, 0.44]) note(150, at, 0.19, 'sawtooth', 0.3); },
 };
-const buzz = { correct: 60, pass: [30, 50, 30], time: [200, 80, 200] };
+const buzz = { win: [60, 40, 60, 40, 160], correct: 60, pass: [30, 50, 30], time: [200, 80, 200] };
 
 export function play(name) {
   if (buzz[name]) navigator.vibrate?.(buzz[name]);
